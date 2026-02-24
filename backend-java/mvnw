@@ -1,0 +1,10 @@
+#!/bin/sh
+# Minimal Maven Wrapper shell script
+BASE_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+MAVEN_PROJECTBASEDIR="$BASE_DIR"
+export MAVEN_PROJECTBASEDIR
+JAVA_EXEC="${JAVA_HOME:-}/bin/java"
+if [ ! -x "$JAVA_EXEC" ]; then
+  JAVA_EXEC=java
+fi
+exec "$JAVA_EXEC" -Dmaven.multiModuleProjectDirectory="$MAVEN_PROJECTBASEDIR" -classpath "$MAVEN_PROJECTBASEDIR/.mvn/wrapper/maven-wrapper.jar" org.apache.maven.wrapper.MavenWrapperMain "$@"

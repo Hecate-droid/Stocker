@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: stocker_postgres
+    environment:
+      POSTGRES_DB: stocker
+      POSTGRES_USER: stocker
+      POSTGRES_PASSWORD: stocker
+    ports:
+      - "5432:5432"
+    volumes:
+      - stocker_pgdata:/var/lib/postgresql/data
+volumes:
+  stocker_pgdata:

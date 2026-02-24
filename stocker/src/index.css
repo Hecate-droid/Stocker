@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+*{
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 0;
+  margin: 0;
+  line-height: 1.6;
+}
+
+
+/*
+HEX 003061 Azul Barra deslizante (Menú)
+HEX 001B3C Azul Botones 
+HEX FFFFFF Fondos y letras de la Barra lateral
+HEX 10175D Titulos y subtitulos 
+HEX 696969 Texto adicional
+*/
+@theme {
+  --color-menu: #003061;
+  --color-text: #FFFFFF;
+  --color-buttons: #001B3C;
+  --color-titles: AFAFAF;
+}
