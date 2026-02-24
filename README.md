@@ -1,74 +1,178 @@
-# Stocker (SENA) – Web + Móvil (React) + Backend Java + Stand-alone (CLI)
+STOCKER – Sistema de Control de Inventario
 
-Este proyecto está preparado para evidencias SENA:
+Proyecto académico desarrollado para el SENA en el marco de la Guía de Aprendizaje 7 (GA7).
+El sistema permite la gestión de inventario mediante una API REST con autenticación JWT, conexión a PostgreSQL y una implementación manual de JDBC como evidencia técnica.
 
-- **GA7-220501096-AA5-EV01**: Servicio web (registro + login).
-- **GA7-220501096-AA3-EV01**: Módulos **web**, **móvil** (React/PWA en navegador móvil) y **stand-alone** (CLI Java).
-- **GA7-220501096-AA3-EV02**: Módulos codificados y **probados** (JUnit/MockMvc).
+Tecnologías Utilizadas
 
-## Requisitos
+Java 17+
 
-- Docker + Docker Compose
-- Java 17
-- Maven
-- Node 18+
+Spring Boot 3
 
-## 1) Base de datos (PostgreSQL)
+Spring Security
 
-Desde la raíz:
+JWT
 
-```bash
-docker compose up -d
-```
+PostgreSQL 16
 
-## 2) Backend (Spring Boot)
+Flyway (migraciones)
 
-```bash
-cd backend-java
-mvn spring-boot:run
-```
+JDBC (implementación manual)
 
-API:
-- `POST http://localhost:8080/api/auth/register`
-- `POST http://localhost:8080/api/auth/login`
-- `GET  http://localhost:8080/api/items` (requiere token)
-- `GET  http://localhost:8080/api/warehouses` (requiere token)
-- `GET  http://localhost:8080/api/stock` (requiere token)
+React (Frontend)
 
-Usuario admin inicial (seed):
-- **admin@stocker.com / admin123**
+Estructura del Proyecto
+Stocker/
+│
+├── backend-java/        API REST (Spring Boot)
+├── stocker/             Frontend React
+├── standalone-java/     Cliente Java por consola
+└── docker-compose.yml   Configuración opcional
+Requisitos
 
-### Pruebas (EV02)
+Java 17 o superior
 
-```bash
-cd backend-java
-mvn test
-```
+PostgreSQL 16.x
 
-## 3) Frontend (React + Vite)
+Git
 
-```bash
-cd stocker
+Node.js (para ejecutar el frontend)
+
+Configuración de Base de Datos
+
+Crear el usuario:
+
+CREATE ROLE stocker LOGIN PASSWORD 'stocker';
+
+Crear la base de datos:
+
+CREATE DATABASE stocker OWNER stocker;
+Ejecución del Backend (sin instalar Maven)
+
+El proyecto incluye Maven Wrapper.
+
+Ubicarse en la carpeta:
+
+backend-java
+
+En Windows:
+
+.\mvnw.cmd spring-boot:run
+
+En Linux o Mac:
+
+./mvnw spring-boot:run
+
+Si la configuración es correcta, se mostrará en consola:
+
+Started StockerApplication
+Tomcat started on port 8080
+Migraciones con Flyway
+
+Al iniciar el backend se ejecuta automáticamente el script:
+
+V1__init.sql
+
+Se crean las siguientes tablas:
+
+users
+
+items
+
+warehouses
+
+stock
+
+movements
+
+Autenticación
+Registro
+
+POST
+
+http://localhost:8080/api/auth/register
+Login
+
+POST
+
+http://localhost:8080/api/auth/login
+Implementación JDBC (Requisito GA7-AA2)
+
+Se implementó conexión manual a base de datos utilizando:
+
+java.sql.Connection
+
+java.sql.PreparedStatement
+
+java.sql.ResultSet
+
+Ubicación del código:
+
+backend-java/src/main/java/com/stocker/jdbc/
+Endpoints JDBC
+Listar productos (JDBC)
+
+GET
+
+http://localhost:8080/api/jdbc/items
+
+Respuesta ejemplo:
+
+[]
+Crear producto (JDBC)
+
+POST
+
+http://localhost:8080/api/jdbc/items
+
+Body de ejemplo:
+
+{
+  "barcode": "123456",
+  "name": "Producto JDBC",
+  "presentation": "Caja",
+  "category": "Prueba",
+  "ivaPercent": 19,
+  "minStock": 5,
+  "unitsPerPack": 1,
+  "active": true,
+  "imageUrl": null
+}
+Ejecución del Frontend
+
+Ubicarse en:
+
+stocker
+
+Instalar dependencias:
+
 npm install
+
+Ejecutar:
+
 npm run dev
-```
+Evidencias Cumplidas (GA7)
 
-Opcional: crea `.env` (o usa `.env.example`) para definir la URL del backend.
+Conexión a base de datos PostgreSQL
 
-## 4) Stand-alone (CLI Java)
+Implementación de servicios web REST
 
-```bash
-cd standalone-java
-mvn -q exec:java -Dexec.args="login admin@stocker.com admin123"
-```
+Autenticación con JWT
 
-Puedes cambiar la URL del backend con:
+Uso de Spring Boot como framework
 
-```bash
-export STOCKER_API=http://localhost:8080
-```
+Migraciones con Flyway
 
-## Notas
+Implementación manual de JDBC
 
-- El frontend incluye CRUD funcional para **Referencias** y **Bodegas**, y registro de **Movimientos** en Inventario.
-- La vista **Usuarios** está restringida a ADMIN por seguridad.
+CRUD de inventario
+
+Control de roles
+
+Estado del Proyecto
+
+Backend funcional
+Conexión a PostgreSQL verificada
+Migraciones ejecutadas correctamente
+JDBC operativo
+Proyecto listo para sustentación académica
