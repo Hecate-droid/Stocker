@@ -2,7 +2,7 @@
 
 ## Descripción
 
-Proyecto académico desarrollado para el SENA en el marco de la Guía de Aprendizaje 7 (GA7).  
+Proyecto académico desarrollado para el SENA en el marco de la Guía de Aprendizaje 7 .  
 El sistema permite la gestión de inventario mediante una API REST con autenticación JWT, conexión a PostgreSQL y una implementación manual de JDBC como evidencia técnica.
 
 ---
